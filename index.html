@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From Perception to Assistance: Open-Vocabulary Shared Autonomy for Robotic Manipulation</title>
-  <meta name="description" content="Open-vocabulary shared autonomy for robotic manipulation: calibration-free vision-based teleoperation, VLM target grounding, collision-aware MPC, and potential-field assistance on a quadruped mobile manipulator.">
+  <meta name="description" content="Shared autonomy for valve manipulation and pick-and-place on Boston Dynamics Spot and the Franka Research 3. The operator selects a target by text and guides the gripper with arm movements.">
   <meta property="og:title" content="From Perception to Assistance: Open-Vocabulary Shared Autonomy for Robotic Manipulation">
-  <meta property="og:description" content="A shared-autonomy framework coupling a calibration-free camera teleoperation interface, open-vocabulary target grounding, GPU-accelerated collision-aware MPC, and potential-field assistance on Boston Dynamics Spot.">
+  <meta property="og:description" content="Shared autonomy for valve manipulation and pick-and-place on Boston Dynamics Spot and the Franka Research 3. The operator selects a target by text and guides the gripper with arm movements.">
   <meta property="og:image" content="static/images/first_new.png">
   <link rel="icon" type="image/png" href="static/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,9 @@
     .byline { font-size: .95rem; color: var(--ink-2); margin-bottom: 1.5rem; }
     .byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
     .byline a:hover { border-color: var(--ink); }
-    .byline .affil { color: var(--ink-3); }
+    .byline sup { color: var(--accent); font-size: .72em; line-height: 0; }
+    .byline .affil { font-size: .84rem; line-height: 1.55; margin-top: .65rem; }
+    .byline .affil span { display: block; }
     .lede { font-size: .97rem; color: var(--ink-2); max-width: 46ch; margin-bottom: 2rem; }
     .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
     .btn {
@@ -210,6 +212,11 @@
     table.results tr.best td { color: var(--ink); font-weight: 600; }
     table.results tr.best td:last-child, table.results tr.best td:nth-child(2) { color: var(--accent); }
 
+    table.results caption { text-align: left; font-weight: 600; margin-bottom: .6rem; }
+    .results-detail { margin-top: 2rem; }
+    .results-detail h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .results-detail p + h3 { margin-top: 1.6rem; }
+
     /* bibtex */
     .bibtex-card {
       position: relative;
@@ -221,6 +228,7 @@
       color: var(--ink-2);
       overflow-x: auto;
     }
+    .bibtex-card pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
     .bibtex-card .field { color: var(--accent); }
     .copy-btn {
       position: absolute; top: .75rem; right: .75rem;
@@ -255,8 +263,8 @@
       .stat + .stat { padding-left: 0; border-left: 0; }
       .steps { grid-template-columns: 1fr; }
       .duo { grid-template-columns: 1fr; }
-      nav { padding: 1.1rem 1.4rem 0; }
-      nav .navlinks { gap: 1rem; }
+      nav { padding: 1.1rem 1.4rem 0; flex-wrap: wrap; gap: .6rem; }
+      nav .navlinks { gap: .5rem 1rem; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -277,26 +285,31 @@
     <!-- ================= HERO ================= -->
     <header class="hero">
       <div>
-        <div class="eyebrow">RA-L Submission &middot; 2026</div>
+        <div class="eyebrow">Accepted in IEEE RA-L &middot; 2026</div>
         <h1 class="title">From Perception to Assistance: Open&#8209;Vocabulary Shared Autonomy for Robotic Manipulation</h1>
         <div class="byline">
-          <a href="https://github.com/murilo-vinicius04">Murilo Vinicius da Silva</a>,
-          Ricardo de Godoy, Juliano Negri, Gustavo Jose Giardini Lahr, Ranulfo Bezerra, Marcelo Becker
-          <br><span class="affil">University of S&atilde;o Paulo</span>
+          <a href="https://github.com/murilo-vinicius04">Murilo Vinicius Da Silva</a><sup>1</sup>,
+          Matheus Hipólito Carvalho<sup>1</sup>, Juliano Negri<sup>1</sup>,
+          Gustavo Jose Giardini Lahr<sup>2</sup>, Ranulfo Bezerra<sup>3</sup>,
+          <a href="https://www.ricardovgodoy.com/">Ricardo V. Godoy</a><sup>1,*</sup>, Marcelo Becker<sup>1</sup>
+          <div class="affil">
+            <span><sup>1</sup> University of São Paulo, Brazil</span>
+            <span><sup>2</sup> Instituto Israelita de Ensino e Pesquisa Albert Einstein, Brazil</span>
+            <span><sup>3</sup> Tohoku University, Japan</span>
+            <span><sup>*</sup> Corresponding author: <a href="mailto:ricardo.godoy@usp.br">ricardo.godoy@usp.br</a></span>
+          </div>
         </div>
         <p class="lede">
-          A vision-based interface maps wrist motion and hand gestures to end-effector references with no
-          wearables or calibration. A free-form text prompt is grounded by a vision-language model and tracked
-          across the robot's cameras as a 3D grasp frame. A cuRobo MPPI controller tracks every command against
-          a live nvblox ESDF, and an attractive potential field corrects the reference onto the target inside a
-          0.4&nbsp;m activation radius.
+          The operator names a target and guides the robot with arm movements. The controller avoids
+          obstacles and helps align the gripper with the target during the final approach.
+          We tested the system on Boston Dynamics Spot and a Franka Research 3 arm.
         </p>
         <div class="actions">
           <a class="btn solid" href="https://www.youtube.com/watch?v=UNAeSZh0kCU">
             <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Video
           </a>
           <a class="btn" href="https://github.com/EESC-LabRoM/open-vocab-shared-autonomy">Code &lt;/&gt;</a>
-          <a class="btn" href="https://arxiv.org/abs/2607.17323">Paper</a>
+          <a class="btn" href="https://arxiv.org/abs/2607.17323">Preprint</a>
         </div>
       </div>
       <div class="hero-media">
@@ -319,26 +332,27 @@
             This paper presents a shared-autonomy framework that assists the operator throughout this process.
           </p>
           <p class="body-text reveal">
-            A single RGB-D camera captures the operator's arm motion and hand gestures without wearables,
-            fiducials, or a calibration stage. The intended target is specified by a free-form text prompt,
-            grounded by a vision-language model in the robot's gripper camera, and tracked across its onboard
-            cameras by a promptable video-segmentation model, resulting in a grasp frame continuously separated
-            from the obstacle map. Every commanded motion is executed by a GPU-accelerated model-predictive
-            controller that enforces self- and environment-collision avoidance against an online volumetric
-            reconstruction, while a potential field corrects the operator's reference toward the grounded target
-            during the final approach. An autonomous mode can be gesture-triggered to complete the grasp on the
-            same target without a separate perception pipeline. The framework is validated on a quadruped mobile
-            manipulator. The interface achieves a positional RMSE of 59&nbsp;mm relative to motion-capture
-            ground truth, and the controller keeps the arm at least 18&nbsp;cm from obstacles while the operator
-            deliberately commands the arm into them by 6&nbsp;cm. In an industrial valve manipulation and a
-            pick-and-place task, the full framework succeeded in all trials, while ablating either the collision
-            or the assistance module produced failures through complementary mechanisms, and autonomous
-            execution succeeded in four of five trials per task.
+            An RGB-D camera captures the operator's arm motion without fiducials or calibration. The intended
+            target is specified by a text prompt, grounded by a vision-language model and tracked by a
+            video-segmentation model, resulting in a grasp frame that is continuously separated from the
+            obstacle map. Every commanded motion is executed by a model-predictive controller that enforces
+            collision avoidance, while a potential field corrects the operator's reference toward the grounded
+            target during the final approach. An autonomous mode can be triggered to complete the grasp.
+          </p>
+          <p class="body-text reveal">
+            The framework is validated on a quadruped mobile manipulator and a fixed-base arm. The interface
+            achieves a positional RMSE of 59&nbsp;mm relative to motion-capture ground truth. In an industrial
+            valve manipulation and a pick-and-place task, the full framework succeeded in 17 of 18 trials,
+            against 7 of 18 for the robot's joystick teleoperation, while ablating either the collision or the
+            assistance module produced failures through complementary mechanisms, and autonomous execution
+            succeeded in 12 of 18 trials. On the fixed-base arm, the full framework succeeded in all 12
+            pick-and-place trials, and on both robots it lowered the workload relative to joystick
+            teleoperation.
           </p>
           <div class="stats">
-            <div class="stat reveal"><div class="stat-num">59&thinsp;mm</div><div class="stat-lbl">end-to-end tracking RMSE against motion-capture ground truth</div></div>
-            <div class="stat reveal"><div class="stat-num">&geq;&thinsp;18&thinsp;cm</div><div class="stat-lbl">obstacle clearance while the operator commands 6&thinsp;cm <i>into</i> the obstacle</div></div>
-            <div class="stat reveal"><div class="stat-num">10/10</div><div class="stat-lbl">full-framework success across both contact-rich tasks</div></div>
+            <div class="stat reveal"><div class="stat-num">59&thinsp;mm</div><div class="stat-lbl">positional RMSE against motion-capture ground truth</div></div>
+            <div class="stat reveal"><div class="stat-num">17/18</div><div class="stat-lbl">successful valve and pick-and-place trials on Spot with shared autonomy</div></div>
+            <div class="stat reveal"><div class="stat-num">12/12</div><div class="stat-lbl">successful pick-and-place trials on Franka with shared autonomy</div></div>
           </div>
         </div>
       </section>
@@ -346,14 +360,14 @@
       <!-- Video -->
       <section id="video" style="padding-top:0;">
         <div class="col">
-          <h2 class="reveal"><span class="idx">02. Demonstration</span>See it run</h2>
+          <h2 class="reveal"><span class="idx">02. Demonstration</span>Shared autonomy on Spot and Franka</h2>
         </div>
         <div class="band">
           <div class="inner narrow reveal">
             <div class="video-wrap">
               <iframe src="https://www.youtube.com/embed/UNAeSZh0kCU" allow="autoplay; fullscreen" allowfullscreen title="Demonstration video"></iframe>
             </div>
-            <p class="figcap" style="text-align:center;">Industrial valve manipulation &middot; pick-and-place &middot; collision-avoidance stress test &middot; autonomous execution</p>
+            <p class="figcap" style="text-align:center;">Valve manipulation and pick-and-place on Spot, followed by pick-and-place on Franka.</p>
           </div>
         </div>
       </section>
@@ -361,11 +375,11 @@
       <!-- Method -->
       <section id="method" style="padding-top:0;">
         <div class="col">
-          <h2 class="reveal"><span class="idx">03. Method</span>One perception, four layers of assistance</h2>
+          <h2 class="reveal"><span class="idx">03. Method</span>Target tracking and shared control</h2>
           <p class="body-text reveal">
-            The framework composes four concurrent subsystems around a single perception of the scene:
-            the operator interface, open-vocabulary grounding, volumetric mapping with collision-aware
-            model-predictive control, and the assistance layer that bridges teleoperation and autonomy.
+            The operator can guide the arm or trigger an autonomous grasp. Both modes use the same
+            target and obstacle map. Segmenting the target out of the map lets the gripper approach
+            the object without treating it as an obstacle.
           </p>
         </div>
         <div class="band white">
@@ -383,7 +397,7 @@
           </div>
           <div class="step reveal">
             <h3>Ground the prompt</h3>
-            <p>A free-form prompt ("wheel valve", "drill") is grounded by Qwen3-VL in the gripper camera and tracked across three onboard cameras by SAM&nbsp;2 streaming predictors, yielding a world-latched grasp frame kept out of the obstacle map.</p>
+            <p>A free-form prompt ("wheel valve", "drill") is grounded by Qwen3-VL in Spot’s gripper camera and tracked across its three onboard cameras by SAM&nbsp;2 streaming predictors, yielding a world-latched grasp frame kept out of the obstacle map.</p>
             <span class="tag">Qwen3-VL &middot; SAM 2</span>
           </div>
           <div class="step reveal">
@@ -393,7 +407,7 @@
           </div>
           <div class="step reveal">
             <h3>Assist the approach</h3>
-            <p>Inside a 0.4&nbsp;m radius, an attractive potential field bends the operator's reference onto the grasp frame while the operator retains authority. A two-finger gesture delegates the grasp to the autonomous mode , on the same target, through the same planner.</p>
+            <p>Inside a 0.4&nbsp;m radius, an attractive potential field bends the operator's reference onto the grasp frame while the operator retains authority. A two-finger gesture triggers an autonomous grasp. The operator then resumes control to turn the valve or move the object.</p>
             <span class="tag">potential field &middot; autonomy</span>
           </div>
         </div>
@@ -417,11 +431,11 @@
       <!-- Results -->
       <section id="results" style="padding-top:0;">
         <div class="col">
-          <h2 class="reveal"><span class="idx">04. Results</span>Collision avoidance and potential-field assistance suppress complementary failure modes</h2>
+          <h2 class="reveal"><span class="idx">04. Results</span>Task success and operator workload</h2>
           <p class="body-text reveal">
-            Validation proceeds in three stages: interface accuracy against motion capture, collision-aware
-            shared control under deliberate operator error, and the full framework on two contact-rich
-            industrial tasks with an ablation over its two assistance layers.
+            On Spot, three operators completed 17 of 18 trials with shared autonomy, compared with
+            7 of 18 using the joystick and 12 of 18 in the autonomous condition. The only failure
+            with shared autonomy was a missed valve grasp.
           </p>
         </div>
 
@@ -440,20 +454,39 @@
             </figure>
             <div class="reveal">
               <table class="results">
+                <caption>Spot: successful trials by task</caption>
                 <thead>
-                  <tr><th>Condition</th><th>Valve</th><th>Pick&nbsp;&amp;&nbsp;place</th></tr>
+                  <tr><th scope="col">Condition</th><th scope="col">Valve</th><th scope="col">Pick &amp; place</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Teleoperation only</td><td>0/5</td><td>1/5</td></tr>
-                  <tr><td>+ Collision avoidance (C)</td><td>2/5</td><td>2/5</td></tr>
-                  <tr><td>+ Potential field (PF)</td><td>3/5</td><td>4/5</td></tr>
-                  <tr class="best"><td>Full framework (C&thinsp;+&thinsp;PF)</td><td>5/5</td><td>5/5</td></tr>
-                  <tr><td>Autonomous execution</td><td>4/5</td><td>4/5</td></tr>
+                  <tr><td>Teleoperation only</td><td>1/9</td><td>2/9</td></tr>
+                  <tr><td>+ Collision avoidance</td><td>4/9</td><td>4/9</td></tr>
+                  <tr><td>+ Potential field</td><td>5/9</td><td>7/9</td></tr>
+                  <tr class="best"><td>Full framework</td><td>8/9</td><td>9/9</td></tr>
+                  <tr><td>Autonomous execution</td><td>5/9</td><td>7/9</td></tr>
+                  <tr><td>Joystick</td><td>3/9</td><td>4/9</td></tr>
                 </tbody>
               </table>
-              <p class="figcap" style="margin-top:.9rem;"><b>Ablation.</b> Five trials per condition; any contact with the structure ends a trial as failure. Collision avoidance alone still misses grasps; assistance alone still contacts the structure. Together, every trial succeeds.</p>
+              <p class="figcap"><b>Spot.</b> Each operator performed three trials per task and condition.
+                Collision avoidance alone prevented contact but did not resolve grasp alignment.
+                With the potential field alone, operators still made contact with surrounding structures.</p>
             </div>
           </div>
+        </div>
+        <div class="col results-detail reveal">
+          <h3>Franka Research 3</h3>
+          <p class="body-text">
+            Two operators each performed two pick-and-place trials per object and condition with a
+            bottle, a screwdriver and a ball. They completed 12/12 trials with shared autonomy,
+            10/12 in the autonomous condition and 9/12 with a joystick.
+          </p>
+          <h3>Operator workload and usability</h3>
+          <p class="body-text">
+            Operators reported lower workload and higher usability with shared autonomy than with
+            joystick control. Mean raw NASA-TLX scores fell from 60.83 to 39.72 on Spot and from
+            53.75 to 38.75 on Franka. Mean System Usability Scale scores rose from 34.2 to 71.7
+            on Spot and from 42.5 to 73.8 on Franka.
+          </p>
         </div>
       </section>
 
@@ -476,14 +509,15 @@
           <h2 class="reveal"><span class="idx">06. Citation</span>BibTeX</h2>
           <div class="bibtex-card reveal">
             <button class="copy-btn" onclick="copyBib(this)">Copy</button>
-<pre id="bib">@misc{dasilva2026perceptionassistanceopenvocabularyshared,
-      <span class="field">title</span>={From Perception to Assistance: Open-Vocabulary Shared Autonomy for Robotic Manipulation},
-      <span class="field">author</span>={Murilo Vinicius da Silva and Ricardo V. Godoy and Juliano Negri and Gustavo J. G. Lahr and Ranulfo Bezerra and Marcelo Becker},
-      <span class="field">year</span>={2026},
-      <span class="field">eprint</span>={2607.17323},
-      <span class="field">archivePrefix</span>={arXiv},
-      <span class="field">primaryClass</span>={cs.RO},
-      <span class="field">url</span>={https://arxiv.org/abs/2607.17323},
+<pre id="bib">@article{dasilva2026perception,
+  <span class="field">title</span> = {From Perception to Assistance: Open-Vocabulary Shared Autonomy for Robotic Manipulation},
+  <span class="field">author</span> = {Da Silva, Murilo Vinicius and Hipólito Carvalho, Matheus and
+            Negri, Juliano and Giardini Lahr, Gustavo Jose and
+            Bezerra, Ranulfo and Godoy, Ricardo V. and Becker, Marcelo},
+  <span class="field">journal</span> = {IEEE Robotics and Automation Letters},
+  <span class="field">year</span> = {2026},
+  <span class="field">note</span> = {Accepted for publication},
+  <span class="field">url</span> = {https://arxiv.org/abs/2607.17323}
 }</pre>
           </div>
         </div>
@@ -491,7 +525,7 @@
 
       <footer>
         Code: <a href="https://github.com/EESC-LabRoM/open-vocab-shared-autonomy">open-vocab-shared-autonomy</a>
-        &nbsp;&middot;&nbsp; <a href="https://github.com/murilo-vinicius04/perception-to-assistance">Page source</a>
+        &nbsp;&middot;&nbsp; <a href="https://github.com/perception-to-assistance/perception-to-assistance.github.io">Page source</a>
       </footer>
     </main>
   </div>
